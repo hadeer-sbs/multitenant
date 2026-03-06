@@ -1,0 +1,48 @@
+version: "3.9"
+
+# ─── One-command startup: docker compose up ──────────────────────────────────
+# This spins up:
+#   1. PostgreSQL database
+#   2. Django app (with auto-migrations on startup)
+
+services:
+
+  # ── PostgreSQL ──────────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine     # lightweight Alpine-based Postgres
+    restart: unless-stopped
+    env_file:
+      - .env                        # ← reads POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD
+    volumes:
+      - postgres_data:/var/lib/postgresql/data    # persist data across restarts
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Django App ──────────────────────────────────────────────────────────────
+  web:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env                        # ← ALL variables from .env go into the container
+    command: >
+      sh -c "python manage.py makemigrations authentication &&
+             python manage.py makemigrations organizations &&
+             python manage.py makemigrations items &&
+             python manage.py makemigrations audit_logs &&
+             python manage.py migrate --noinput &&
+             python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy   # wait until Postgres is ready
+    volumes:
+      - .:/app    # mount code for hot-reload in development
+
+volumes:
+  postgres_data:

@@ -1,0 +1,26 @@
+# Environment variables - NEVER commit this
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+
+# Django
+*.log
+db.sqlite3
+/static/
+/media/
+
+# Docker
+postgres_data/
+
+# VS Code
+.vscode/
+
+# Virtual environment
+venv/
+env/
+```
+

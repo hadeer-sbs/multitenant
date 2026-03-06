@@ -1,0 +1,34 @@
+# ─── Django Core ──────────────────────────────────────────────────────────────
+Django==4.2.11
+djangorestframework==3.15.1
+
+# ─── JWT Authentication ───────────────────────────────────────────────────────
+djangorestframework-simplejwt==5.3.1
+
+# ─── PostgreSQL Driver ────────────────────────────────────────────────────────
+# psycopg2-binary includes the C library compiled in
+# so you don't need to install PostgreSQL client libraries separately
+psycopg2-binary==2.9.9
+
+# ─── CORS Headers ─────────────────────────────────────────────────────────────
+# Allows frontend apps (React, Vue, etc.) to call our API from a browser
+django-cors-headers==4.3.1
+
+# ─── Environment Variables ────────────────────────────────────────────────────
+# Reads .env file and loads variables into os.environ
+python-dotenv==1.0.1
+
+# ─── PostgreSQL Full-Text Search ──────────────────────────────────────────────
+# Required for SearchVector, SearchQuery, SearchRank, GinIndex
+# Already included in Django but listed here for clarity
+# django.contrib.postgres is built into Django — no extra install needed
+
+# ─── AI Chatbot Providers (choose one or both) ────────────────────────────────
+openai==1.30.1
+google-generativeai==0.5.4
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+pytest==8.2.0
+pytest-django==4.8.0
+pytest-asyncio==0.23.6
+testcontainers==4.4.0
