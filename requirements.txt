@@ -26,6 +26,7 @@ python-dotenv==1.0.1
 # ─── AI Chatbot Providers (choose one or both) ────────────────────────────────
 openai==1.30.1
 google-generativeai==0.5.4
+google-genai
 
 # ─── Testing ──────────────────────────────────────────────────────────────────
 pytest==8.2.0
