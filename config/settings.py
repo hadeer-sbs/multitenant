@@ -101,6 +101,7 @@ DATABASES = {
             "MIGRATE":      True,
             "MIRROR":       None,
             "NAME":         None,
+            "ATOMIC_REQUESTS": False,
         },
     }
 }
@@ -147,7 +148,13 @@ CORS_ALLOW_ALL_ORIGINS = DEBUG
 OPENAI_API_KEY  = os.getenv("OPENAI_API_KEY", "")
 GEMINI_API_KEY  = os.getenv("GEMINI_API_KEY", "")
 AI_PROVIDER     = os.getenv("AI_PROVIDER", "openai")
-
+# # Add these lines for model configuration
+# GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5-pro")  # or "gemini-pro"
+# OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5-pro")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-3.5-turbo")
+AI_TEMPERATURE = float(os.getenv("AI_TEMPERATURE", "0.7"))
+AI_MAX_TOKENS = int(os.getenv("AI_MAX_TOKENS", "1000"))
 # ─── Static Files ─────────────────────────────────────
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -156,7 +163,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Test settings - only used when running tests
 import sys
 if 'pytest' in sys.argv[0] or 'test' in sys.argv:
-    print("📋 Running in test mode - overriding database settings")
+    print("Running in test mode - overriding database settings")
     
     # Use environment variables for test database
     # These will be set by testcontainers
@@ -165,6 +172,8 @@ if 'pytest' in sys.argv[0] or 'test' in sys.argv:
     DATABASES['default']['NAME'] = os.environ.get('TEST_DB_NAME', 'test_db')
     DATABASES['default']['USER'] = os.environ.get('TEST_DB_USER', 'test_user')
     DATABASES['default']['PASSWORD'] = os.environ.get('TEST_DB_PASSWORD', 'test_password')
+    DATABASES['default']['ATOMIC_REQUESTS'] = False
+    print(f"ATOMIC_REQUESTS in test settings: {DATABASES['default']['ATOMIC_REQUESTS']}")
     
     # Use in-memory email backend for tests
     EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
@@ -173,3 +182,6 @@ if 'pytest' in sys.argv[0] or 'test' in sys.argv:
     PASSWORD_HASHERS = [
         'django.contrib.auth.hashers.MD5PasswordHasher',
     ]
+
+    # Remove AtomicRequestsMiddleware for async tests
+    MIDDLEWARE = [mw for mw in MIDDLEWARE if mw != 'django.db.transaction.AtomicRequestsMiddleware']

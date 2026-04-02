@@ -25,7 +25,7 @@ def postgres_container():
     ) as postgres:
         host = _resolve_host(postgres.get_container_host_ip())
         port = postgres.get_exposed_port(5432)
-        print(f"\n🐘 PostgreSQL container running on {host}:{port}")
+        print(f"\nPostgreSQL container running on {host}:{port}")
         yield postgres
 
 
@@ -70,7 +70,7 @@ def django_db_setup(postgres_container, django_db_blocker):
         conn.close()
         conn.settings_dict.update(new_db_config)
 
-    print(f"\n🔌 Django DB → container at {host}:{port}")
+    print(f"\nDjango DB -> container at {host}:{port}")
 
     # 3. Run migrations so the schema exists before any test touches the DB
     with django_db_blocker.unblock():

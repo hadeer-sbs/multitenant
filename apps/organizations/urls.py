@@ -47,5 +47,5 @@ urlpatterns = [
     path("<int:id>/audit-logs", AuditLogListView.as_view(), name="org-audit-logs"),
 
     # POST /organizations/{id}/audit-logs/ask
-    path("<int:id>/audit-logs/ask", ChatbotView.as_view(), name="org-chatbot"),
+    path("<int:id>/audit-logs/ask", ChatbotView.as_view(), name="org-chatbot" ),
 ]
